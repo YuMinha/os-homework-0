@@ -49,9 +49,9 @@ int main(int argc, char *argv[])
   close(afd);
   close(bfd);
   /* 여기서 연립방정식을 풀어서 X[0]과 X[1]을 구한다. */
-  dete = 1; /* 수정 필요 */
-  X[0] = dete;  /* 수정 필요 */
-  X[1] = dete;  /* 수정 필요 */
+  dete = 1/((A[0]*A[3])-(A[1]*A[2])); /* 수정 필요 */
+  X[0] = dete*((A[3]*B[0])-(A[1]*B[1]));  /* 수정 필요 */
+  X[1] = dete*((A[0]*B[1])-(A[2]*B[0]));  /* 수정 필요 */
   xfd = Creat(argv[3], 0644);
   Write(xfd, X, sizeof(double) * 2);
   close(xfd);
